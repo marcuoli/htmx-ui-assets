@@ -10,7 +10,7 @@ const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 // Authored inputs never enter the embedded directory. Consumers execute these
 // reproducible minified outputs; the manifest records inputs without their text.
 const webRoot=process.cwd();
-const modules=process.env.HTMX_UI_MODULES||join(webRoot,"node_modules");
+const modules=join(webRoot,"node_modules");
 const output=join(webRoot,"dist");
 mkdirSync(output,{recursive:true});
 const manifest=JSON.parse(readFileSync(join(webRoot,'package.json'),'utf8'));
@@ -19,7 +19,7 @@ const compiler=require(join(modules,'esbuild'));
 const locked=lock.packages['node_modules/esbuild'];
 if(compiler.version!==manifest.devDependencies.esbuild||compiler.version!==locked?.version||!locked.integrity||locked.resolved!==`https://registry.npmjs.org/esbuild/-/esbuild-${compiler.version}.tgz`)throw new Error('Use the exact locked official esbuild compiler.');
 // keepNames emits compiler helpers outside authored closures. Isolate the
-// entire output so application lexical bindings cannot collide with them (#41).
+// entire output so application lexical bindings cannot collide with them (go-htmx-ui#41).
 const options={format:'iife',minify:true,keepNames:true,target:'es2020',legalComments:'none',sourcemap:false,charset:'utf8'};
 const records=[];
 for(const name of runtimeNames) {
