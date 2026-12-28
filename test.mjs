@@ -9,7 +9,7 @@ const runtimeNames=['echarts-format.js','ui-htmx-charts.js','ui-runtime.js','ui-
 const hash=b=>createHash('sha256').update(b).digest('hex');
 test('only isolated compiled scripts and metadata ship',()=>{
  const manifest=JSON.parse(readFileSync('dist/manifest.json'));
- assert.deepEqual(readdirSync('dist').sort(),[...runtimeNames,'manifest.json','esbuild.LICENSE.txt'].sort());
+ assert.deepEqual(readdirSync('dist').sort(),[...runtimeNames,'frameworks','vendor.json','manifest.json','esbuild.LICENSE.txt'].sort());
  assert.deepEqual(manifest.files.map(f=>f.name),runtimeNames);
  assert.equal(hash(readFileSync('dist/esbuild.LICENSE.txt')),manifest.compiler.license.sha256);
  for(const file of manifest.files){
