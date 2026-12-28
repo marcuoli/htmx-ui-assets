@@ -1,0 +1,8 @@
+{
+  "name":"htmx-ui-assets",
+  "version":"1.0.0",
+  "private":true,
+  "license":"MIT",
+  "scripts":{"build":"node build.mjs","test":"node --test test.mjs"},
+  "devDependencies":{"esbuild":"0.28.2"}
+}
